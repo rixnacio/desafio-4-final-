@@ -1,6 +1,4 @@
-/* ===============================
-   RESET BÁSICO + VARIABLES
-   =============================== */
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
 
@@ -54,16 +52,13 @@ footer { grid-area: footer; }
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: 12px 14px;
-  display: flex;               /* Flexbox en la sección */
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.brand {
-  display: flex; align-items: center; gap: 10px;
-  font-weight: 800; letter-spacing: .2px;
-}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
 .brand__logo {
   inline-size: 36px; block-size: 36px;
   border-radius: 10px;
@@ -99,7 +94,7 @@ footer { grid-area: footer; }
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: 14px;
-  display: flex;               /* Flexbox en la sección */
+  display: flex;
   gap: 10px; align-items: center; flex-wrap: wrap;
 }
 .filters__title { font-weight: 700; margin-right: auto; }
@@ -122,7 +117,7 @@ footer { grid-area: footer; }
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: 10px;
-  display: flex;               /* Flexbox en la sección */
+  display: flex;
   gap: 12px; align-items: center; justify-content: space-between;
   margin-bottom: 8px;
 }
@@ -141,8 +136,8 @@ footer { grid-area: footer; }
 .products {
   display: grid;
   gap: 16px;
-  grid-template-columns: 1fr;     /* 1 columna en mobile */
-  max-width: 360px;               /* centra como referencia mobile */
+  grid-template-columns: 1fr;
+  max-width: 360px;
   margin-inline: auto;
 }
 
@@ -152,7 +147,7 @@ footer { grid-area: footer; }
   border-radius: 20px;
   box-shadow: var(--shadow-md);
   overflow: hidden;
-  display: flex;                  /* Flexbox en la sección */
+  display: flex;
   flex-direction: column;
 }
 
@@ -213,7 +208,7 @@ footer { grid-area: footer; }
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: 14px;
-  display: flex;               /* Flexbox en la sección */
+  display: flex;
   flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   font-size: .95rem;
 }
@@ -239,7 +234,7 @@ footer { grid-area: footer; }
 
   .products {
     max-width: none; margin-inline: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));  /* 3 columnas como referencia desktop */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -248,4 +243,44 @@ footer { grid-area: footer; }
    =============================== */
 @media (min-width: 992px) {
   .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ===============================
+   EFECTOS HOVER EN TARJETAS
+   =============================== */
+.card {
+  transition: transform .3s ease, box-shadow .3s ease;
+  will-change: transform, box-shadow;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(0,0,0,.18);
+}
+
+.card__media img {
+  transition: transform .35s ease;
+}
+.card:hover .card__media img {
+  transform: scale(1.08);
+}
+
+.card .btn {
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.card:hover .btn {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.card:hover .badge {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
